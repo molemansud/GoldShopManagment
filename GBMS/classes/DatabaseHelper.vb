@@ -9,6 +9,15 @@ Public Class DatabaseHelper
     '====================================================
     ' 🔍 SELECT
     '====================================================
+
+    Public Shared Function Exam(query As String,
+                                             params As List(Of SqlParameter)) As Integer
+
+
+
+
+
+    End Function
     Public Shared Function ExecuteSelect(query As String,
                                              Optional params As List(Of SqlParameter) = Nothing) As DataTable
 

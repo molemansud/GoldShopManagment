@@ -280,21 +280,6 @@ System.Net.SecurityProtocolType.Tls12
 
     End Sub
 
-    Private Sub uploadimagebtn_Click(sender As Object, e As EventArgs)
-        Dim ofd As New OpenFileDialog()
-
-        ofd.Filter = "Images|*.jpg;*.jpeg;*.png"
-
-        If ofd.ShowDialog() = DialogResult.OK Then
-
-            selectedImagePath = ofd.FileName
-
-            productImage.SizeMode =
-            PictureBoxSizeMode.StretchImage
-
-        End If
-
-    End Sub
 
 
 
@@ -338,103 +323,10 @@ System.Net.SecurityProtocolType.Tls12
 
 
 
-    Private Sub saveproductbtn_Click(sender As Object, e As EventArgs)
-        Try
-
-            Dim success =
-            InventoryService.AddProduct(
-                txtxcode.Text,
-                txtname.Text,
-                Comboitem.Text,
-                txtdescription.Text,
-                GetSelectedKarat(),
-                Convert.ToDecimal(baseweighttxt.Text),
-                Convert.ToDecimal(laborcosttxt.Text),
-                selectedImagePath,
-                statuscombo.Text)
-
-            If success Then
-
-                MessageBox.Show("Product Added")
-
-                LoadProducts()
-
-                ClearFields()
-
-                txtxcode.Text =
-                InventoryService.GenerateProductCode()
-
-            Else
-
-                MessageBox.Show("Failed")
-
-            End If
-
-        Catch ex As Exception
-
-            MessageBox.Show(ex.Message)
-
-        End Try
-
-    End Sub
-    Private Sub deletebtn_Click(sender As Object, e As EventArgs)
-        If selectedProductID = -1 Then
-
-            MessageBox.Show("Select Product First")
-            Return
-
-        End If
-
-        Dim success =
-        InventoryService.SoftDeleteProduct(selectedProductID)
-
-        If success Then
-
-            MessageBox.Show("Deleted")
-
-            LoadProducts()
-
-            ClearFields()
-
-        End If
 
 
-    End Sub
 
-    Private Sub updateproductbtm_Click(sender As Object, e As EventArgs)
-        If selectedProductID = -1 Then
 
-            MessageBox.Show("Select Product First")
-            Return
-
-        End If
-
-        Dim success =
-        InventoryService.UpdateProduct(
-            selectedProductID,
-            txtname.Text,
-            Comboitem.Text,
-            txtdescription.Text,
-            GetSelectedKarat(),
-            Convert.ToDecimal(baseweighttxt.Text),
-            Convert.ToDecimal(laborcosttxt.Text),
-            selectedImagePath,
-            statuscombo.Text)
-
-        If success Then
-
-            MessageBox.Show("Updated")
-
-            LoadProducts()
-
-            ClearFields()
-
-        End If
-
-    End Sub
-    Private Sub Button10_Click(sender As Object, e As EventArgs)
-        ClearFields()
-    End Sub
 
     Public Sub ClearFields()
 
@@ -456,55 +348,6 @@ System.Net.SecurityProtocolType.Tls12
 
         selectedImagePath = ""
         selectedProductID = -1
-
-    End Sub
-
-
-    Private Sub inventorydgv_CellClick(sender As Object, e As DataGridViewCellEventArgs)
-
-        If e.RowIndex < 0 Then Return
-
-        Dim row = inventorydgv.Rows(e.RowIndex)
-
-        selectedProductID =
-        Convert.ToInt32(row.Cells("ProductID").Value)
-
-        txtxcode.Text =
-        row.Cells("Code").Value.ToString()
-
-        txtname.Text =
-        row.Cells("Name").Value.ToString()
-
-        Comboitem.Text =
-        row.Cells("Category").Value.ToString()
-
-        baseweighttxt.Text =
-        row.Cells("Weight").Value.ToString()
-
-        laborcosttxt.Text =
-        row.Cells("LaborCostPerGram").Value.ToString()
-
-        statuscombo.Text =
-        row.Cells("Status").Value.ToString()
-
-        txtdescription.Text =
-        row.Cells("Description").Value.ToString()
-
-        'LOAD IMAGE
-        Dim imagePath As String = ""
-
-
-
-        Dim karat As Integer =
-        Convert.ToInt32(row.Cells("Karat").Value)
-
-        k18r.Checked = (karat = 18)
-        k21r.Checked = (karat = 21)
-        k24r.Checked = (karat = 24)
-
-    End Sub
-
-    Private Sub TextBox2_TextChanged(sender As Object, e As EventArgs)
 
     End Sub
 
@@ -1235,5 +1078,184 @@ System.Net.SecurityProtocolType.Tls12
 
     Private Sub ReportPanel_Paint(sender As Object, e As PaintEventArgs) Handles ReportPanel.Paint
 
+    End Sub
+
+    Private Sub customerPanel_Paint(sender As Object, e As PaintEventArgs) Handles customerPanel.Paint
+
+    End Sub
+
+    Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
+        Dim ofd As New OpenFileDialog()
+
+        ofd.Filter = "Images|*.jpg;*.jpeg;*.png"
+
+        If ofd.ShowDialog() = DialogResult.OK Then
+
+            selectedImagePath = ofd.FileName
+
+            productImage.SizeMode =
+            PictureBoxSizeMode.Zoom
+            'loda the image
+
+            selectedImagePath = ofd.FileName
+            productImage.Image = System.Drawing.Image.FromFile(selectedImagePath)
+
+            productImage.SizeMode =
+                PictureBoxSizeMode.StretchImage
+
+        End If
+    End Sub
+
+    Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click
+        Try
+
+            Dim success =
+            InventoryService.AddProduct(
+                txtxcode.Text,
+                txtname.Text,
+                Comboitem.Text,
+                txtdescription.Text,
+                GetSelectedKarat(),
+                Convert.ToDecimal(baseweighttxt.Text),
+                Convert.ToDecimal(laborcosttxt.Text),
+                selectedImagePath,
+                statuscombo.Text)
+
+            If success Then
+
+                MessageBox.Show("Product Added")
+
+                LoadProducts()
+
+                ClearFields()
+
+                txtxcode.Text =
+                InventoryService.GenerateProductCode()
+
+            Else
+
+                MessageBox.Show("Failed")
+
+            End If
+
+        Catch ex As Exception
+
+            MessageBox.Show(ex.Message)
+
+        End Try
+    End Sub
+
+    Private Sub Button12_Click(sender As Object, e As EventArgs) Handles Button12.Click
+        If selectedProductID = -1 Then
+
+            MessageBox.Show("Select Product First")
+            Return
+
+        End If
+
+        Dim success =
+        InventoryService.UpdateProduct(
+            selectedProductID,
+            txtname.Text,
+            Comboitem.Text,
+            txtdescription.Text,
+            GetSelectedKarat(),
+            Convert.ToDecimal(baseweighttxt.Text),
+            Convert.ToDecimal(laborcosttxt.Text),
+            selectedImagePath,
+            statuscombo.Text)
+
+        If success Then
+
+            MessageBox.Show("Updated")
+
+            LoadProducts()
+
+            ClearFields()
+
+        End If
+
+    End Sub
+
+    Private Sub inventorydgv_CellClick_1(sender As Object, e As DataGridViewCellEventArgs) Handles inventorydgv.CellClick
+        If e.RowIndex < 0 Then Return
+
+        Dim row = inventorydgv.Rows(e.RowIndex)
+
+        selectedProductID =
+        Convert.ToInt32(row.Cells("ProductID").Value)
+
+        txtxcode.Text =
+        row.Cells("Code").Value.ToString()
+
+        txtname.Text =
+        row.Cells("Name").Value.ToString()
+
+        Comboitem.Text =
+        row.Cells("Category").Value.ToString()
+
+        baseweighttxt.Text =
+        row.Cells("Weight").Value.ToString()
+
+        laborcosttxt.Text =
+        row.Cells("LaborCostPerGram").Value.ToString()
+
+        statuscombo.Text =
+        row.Cells("Status").Value.ToString()
+
+        txtdescription.Text =
+        row.Cells("Description").Value.ToString()
+
+        'LOAD IMAGE
+        selectedImagePath =
+    row.Cells("ImagePath").Value.ToString()
+
+        If System.IO.File.Exists(selectedImagePath) Then
+
+            productImage.Image =
+        System.Drawing.Image.FromFile(selectedImagePath)
+
+        End If
+
+
+        Dim karat As Integer =
+        Convert.ToInt32(row.Cells("Karat").Value)
+
+        k18r.Checked = (karat = 18)
+        k21r.Checked = (karat = 21)
+        k24r.Checked = (karat = 24)
+
+    End Sub
+
+    Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click
+        If selectedProductID = -1 Then
+
+            MessageBox.Show("Select Product First")
+            Return
+
+        End If
+
+        Dim success =
+        InventoryService.SoftDeleteProduct(selectedProductID)
+
+        If success Then
+
+            MessageBox.Show("Deleted")
+
+            LoadProducts()
+
+            ClearFields()
+
+        End If
+
+
+    End Sub
+
+    Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
+        ClearFields()
+    End Sub
+
+    Private Sub Button24_Click(sender As Object, e As EventArgs) Handles Button24.Click
+        Form3.Show()
     End Sub
 End Class

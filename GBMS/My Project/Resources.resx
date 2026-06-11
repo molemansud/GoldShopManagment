@@ -121,4 +121,7 @@
   <data name="#tiktok #instagram #pfp #default" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\#tiktok #instagram #pfp #default.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="#tiktok #instagram #pfp #default1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\#tiktok #instagram #pfp #default1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

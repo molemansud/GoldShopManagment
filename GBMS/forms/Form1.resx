@@ -121,7 +121,7 @@
   <data name="PictureBox2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAAcd1JREFUeF7t3XfcJFWBNf6dGbJMeLoVBYwrCopxcc1rdpf1XTOiImJGUBAVlCHJ
+        vQAADr0BR/uQrQAAcd1JREFUeF7t3XfcJFWBNf6dGbJMeLoVBYwrCopxcc1rdpf1XTOiImJGUBAVlCHJ
         kDNIZpiBgQHTSI6SkQyDIAiimFCJkmEIM8xMv+dW39t9q+pU6O7q7uqu88f38/n97rvqc3vqqXPuvU9X
         /Vuj0RCREXX9CfWp8FrY8IYT61+DneCQhfPr8+E8uP7G+fXbbjyp/hd4EB6HBrEEHoEHwPzf/h6uhnNg
         PhwKu8CX4b9hfZjOfiYRGQ10UETK45rj6ytde3z9zfC5a+fVd71uXv2ncCNC/zFoGAj9loXG/DYUABb4
@@ -1419,10 +1419,13 @@
         a1QeSpIkSZIkSZJW6OQ/+f8BwsLl8nrQRxUAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="Timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
   <data name="$this.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAABrYAAAOUCAYAAADnyQPnAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DwAACw8BkvkDpQAA/7JJREFUeF7s/XmQZVt23oflPFfO81RVWUNmTVmVNc/16tXw6g393uvX/XoAGo1G
+        DQAACw0B7QfALAAA/7JJREFUeF7s/XmQZVt23oflPFfO81RVWUNmTVmVNc/16tXw6g393uvX/XoAGo1G
         owliIIAQFCBFQKQJBERJNEWFGHIwQlQwINmQbYX/YcimSNqUwpZkQQRBEI2JcoREhxX2H7KlECFiaID2
         9v72Pd+531137XPOzcx6/RriH7+4Z6+19trD2edk3f3VObdvaHYqeAzPnShBeXBmsssOBmfHKxmej/Xm
         JjqAbWRhKowuxhyRoXgMBqMd4Bj2kaXp0j4Q6wH1E5Th64/tAcZqHc3tlbUu7RprczLOwnrE9hMgjjnU
